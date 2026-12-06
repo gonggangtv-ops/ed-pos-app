@@ -3737,7 +3737,7 @@ const routes = {
 
 // ใช้ได้โดยไม่ต้องใส่รหัส: จอครัว (KDS) การสลับเครื่องสำรอง และหน้าใส่รหัสเอง
 // ค่าตั้งในหน้าเว็บที่ฝากไว้ได้ (จอครัวเดิม · จอครัว 2.0 · จอคนเสิร์ฟ) · ไม่รวมสถานะชั่วคราว (จานที่ติ๊ก ประวัติเสร็จ)
-const DEVCFG_KEY = /^(kds_(view|snd|tts|hide|nobatch|wait|screen|v2|tools|pop|popgeo|size|call)|kds2_(cfg|railhide)|serve_cfg)$/;
+const DEVCFG_KEY = /^(kds_(view|snd|tts|hide|nobatch|wait|screen|v2|tools|pop|popgeo|size|call)|kds2_(cfg|railhide)|kds3_cfg|serve_cfg)$/;
 const PUBLIC_ROUTES = new Set(['GET /api/devcfg', 'POST /api/devcfg', 'GET /api/auth', 'POST /api/auth/setup', 'POST /api/login', 'GET /api/auth/me',
   'GET /api/role', 'GET /api/sync', 'POST /api/promote', 'POST /api/merge', 'POST /api/sync/key', 'POST /api/standby/pair', 'POST /api/standby/peer',
   'GET /api/orders', 'POST /api/dish/complete', 'POST /api/order/complete', 'POST /api/kds/clear', 'POST /api/events/clear',
@@ -3785,7 +3785,7 @@ const server = http.createServer(async (req, res) => {
   if (role.role === 'standby' && (url.pathname === '/' || url.pathname === '/index.html')) url.pathname = '/standby.html';
   // เครื่องสำรองใช้สั่งอาหาร/หลังร้านไม่ได้ (อ่านอย่างเดียว ใส่รหัสแล้วก็เข้าไม่ได้) → ไปหน้าเครื่องสำรอง
   // ซึ่งจะพาไปหน้าเดียวกันของเครื่องหลักเองเมื่อติดต่อเครื่องหลักได้ (เช่น แอปเปิดตอนเครื่องหลักยังไม่พร้อม)
-  const sbPage = role.role === 'standby' && req.method === 'GET' && url.pathname.match(/^\/(order|kds2?|serve|admin|sales)\.html$/);
+  const sbPage = role.role === 'standby' && req.method === 'GET' && url.pathname.match(/^\/(order|kds[23]?|serve|admin|sales)\.html$/);
   if (sbPage) { res.writeHead(302, { Location: '/standby.html?go=' + sbPage[1], 'Cache-Control': 'no-store' }); return res.end(); }
 
   // รูปบนใบเสร็จ: /receipt-img/logo  /receipt-img/footer

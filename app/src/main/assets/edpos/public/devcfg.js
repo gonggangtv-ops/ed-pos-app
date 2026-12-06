@@ -4,7 +4,7 @@
 // ทำงาน: แท็บเล็ตมีรหัสประจำเครื่อง (แอป MAMA POS ให้มา ไม่เปลี่ยนแม้อัปเดต) · เปลี่ยนค่าเมื่อไหร่ ฝากไว้ที่เครื่องหลักภายในไม่กี่วินาที
 //   ที่อยู่นี้ยังไม่เคยมีค่าตั้ง แต่เครื่องหลักมีของแท็บเล็ตนี้ → คืนค่าให้แล้วเปิดหน้าใหม่ 1 ครั้ง
 (() => {
-  const KEYS = /^(kds_(view|snd|tts|hide|nobatch|wait|screen|v2|tools|pop|popgeo|size|call)|kds2_(cfg|railhide)|serve_cfg)$/;
+  const KEYS = /^(kds_(view|snd|tts|hide|nobatch|wait|screen|v2|tools|pop|popgeo|size|call)|kds2_(cfg|railhide)|kds3_cfg|serve_cfg)$/;
   const MARK = 'edpos-devcfg';                 // ที่อยู่นี้ตรวจกับเครื่องหลักแล้ว (ค่าในเครื่องนี้ใช้ได้)
   const A = window.EdPosApp;
   const ls = {

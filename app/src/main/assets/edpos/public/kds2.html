@@ -204,6 +204,7 @@
   <button class="bbtn on" id="muteBtn">🔔 เสียง</button>
   <button class="bbtn" id="fsBtn">⛶ เต็มจอ</button>
   <button class="bbtn" id="oldBtn" title="กลับไปใช้จอครัวแบบเดิม">จอเดิม</button>
+  <button class="bbtn" id="v3Btn" title="จอครัวแบบบิลกระดาษ">🧾 จอ 3.0</button>
   <a class="bbtn" href="serve.html" style="text-decoration:none;color:inherit">🍽 จอคนเสิร์ฟ</a>
   <button class="bbtn acc" id="setBtn">ปรับแต่ง</button>
 </div>
@@ -545,6 +546,7 @@ $('#pchips').addEventListener('click',e=>{const b=e.target.closest('[data-p]');i
 $('#railBtn').addEventListener('click',()=>{if(C.rail==='off'){RAILFORCE=!RAILFORCE;}else{RAILHIDE=!RAILHIDE;LS.set('kds2_railhide',RAILHIDE);}render();});
 $('#railFab').addEventListener('click',()=>{if(C.rail==='off')RAILFORCE=true;else{RAILHIDE=false;LS.set('kds2_railhide',false);}render();});
 $('#oldBtn').addEventListener('click',()=>{try{localStorage.setItem('kds_v2','0');}catch(e){}location.href='kds.html'+location.search;});
+$('#v3Btn').addEventListener('click',()=>{try{localStorage.setItem('kds_v2','3');}catch(e){}location.href='kds3.html'+location.search;});
 (function(){const b=$('#doneClear');let tm=0;b.addEventListener('click',()=>{if(!tm){b.textContent='แตะอีกครั้งเพื่อล้าง';tm=setTimeout(()=>{tm=0;b.textContent='ล้างรายการ';},3500);return;}
   clearTimeout(tm);tm=0;b.textContent='ล้างรายการ';DONE=[];saveDone();render();});})();
 let muted=false;
