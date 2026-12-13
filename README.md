@@ -21,7 +21,15 @@
 
 ต้องใช้ ED POS ตั้งแต่ ed-pos28 (มี `app-bridge.js`) เพื่อให้เสียงอ่านและปุ่มส่งออกเมนูทำงานในแอป
 
+## แอปลงเวลาเข้างาน (สแกนบัตร QR)
+แอปแยกอีกตัว (`clock-in.apk`) สำหรับแท็บเล็ตที่ตั้งไว้ให้พนักงานลงเวลา
+เปิดระบบลงเวลาบน Cloudflare แบบเต็มจอ จอไม่ดับ และสแกนบัตร QR จากกล้องสดได้ทันที
+ตัวระบบ หน้าหลังบ้าน และการส่งรูปเข้า LINE อยู่ใน `clock-cloud/` ดูขั้นตอนตั้งค่าที่ [clock-cloud/README.md](clock-cloud/README.md)
+
+เมนูมุมซ้ายบน (แตะ 5 ครั้ง): โหลดหน้าใหม่ · เปลี่ยนที่อยู่ระบบลงเวลา
+โค้ดแอปอยู่ที่ `clock/` (ใช้ไลบรารี zxing-android-embedded สแกน QR)
+
 ## สำหรับนักพัฒนา
 - โค้ด: `app/src/main/java/com/edpos/app/MainActivity.java` (WebView + TextToSpeech + บันทึกไฟล์) และ `app/src/main/assets/app.html` (หน้าตั้งค่า/ออฟไลน์)
-- สร้าง APK อัตโนมัติด้วย GitHub Actions (`.github/workflows/build.yml`) ทุกครั้งที่ push ขึ้น main → แนบไว้ที่ Releases
+- สร้าง APK อัตโนมัติด้วย GitHub Actions (`.github/workflows/build.yml`) ทุกครั้งที่ push ขึ้น main → แนบไว้ที่ Releases (ตอนเปิด PR แค่ลองสร้าง ไม่ออกรุ่น)
 - เซ็นด้วย `app/edpos-release.jks` ตัวเดียวกันทุกรุ่น (ห้ามเปลี่ยน ไม่งั้นติดตั้งทับไม่ได้)
