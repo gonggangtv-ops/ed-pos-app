@@ -37,11 +37,10 @@ import org.json.JSONObject;
 import java.io.File;
 
 /**
- * แอปลงเวลาเข้างานบนแท็บเล็ต: เปิดหน้าลงเวลาเดิม (บน claude.ai) เต็มจอ
+ * แอปลงเวลาเข้างานบนแท็บเล็ต: เปิดหน้าระบบลงเวลา (บน Cloudflare) เต็มจอ
  * แล้วให้หน้าเว็บสั่งสแกนบัตร QR ด้วยกล้องสดผ่าน window.ClkApp
  */
 public class MainActivity extends Activity {
-    static final String DEFAULT_URL = "https://claude.ai/artifact/3tHKRNji1XAW6n4qb1ZQMu";
     private static final String PREFS = "clock";
     private static final int REQ_FILE = 7;
     private static final int REQ_SHOT = 8;
@@ -97,10 +96,11 @@ public class MainActivity extends Activity {
         }
 
         if (saved != null) web.restoreState(saved);
+        else if (url().isEmpty()) askServer(true);
         else web.loadUrl(url());
     }
 
-    private String url() { return prefs.getString("url", DEFAULT_URL); }
+    private String url() { return prefs.getString("url", ""); }
 
     @Override
     protected void onSaveInstanceState(Bundle out) {
@@ -134,41 +134,42 @@ public class MainActivity extends Activity {
     }
 
     private void showMenu() {
-        String[] items = {"โหลดหน้าใหม่", "วางลิงก์เข้าสู่ระบบ", "กลับไปหน้าลงเวลาเริ่มต้น"};
+        String[] items = {"โหลดหน้าใหม่", "เปลี่ยนที่อยู่ระบบลงเวลา"};
         new AlertDialog.Builder(this)
                 .setTitle("ตั้งค่า")
                 .setItems(items, (d, which) -> {
                     if (which == 0) web.reload();
-                    else if (which == 1) askLink();
-                    else {
-                        prefs.edit().remove("url").apply();
-                        web.loadUrl(DEFAULT_URL);
-                    }
+                    else askServer(false);
                 })
                 .setNegativeButton("ปิด", null)
                 .show();
     }
 
-    // ลิงก์เข้าสู่ระบบจากอีเมล (เปิดในแอปนี้ เพื่อให้แอปจำการเข้าสู่ระบบไว้)
-    private void askLink() {
+    // ที่อยู่เว็บระบบลงเวลาบน Cloudflare เช่น https://clock-in.ชื่อร้าน.workers.dev
+    private void askServer(boolean first) {
         EditText in = new EditText(this);
-        in.setHint("https://claude.ai/...");
+        in.setHint("https://clock-in.xxxx.workers.dev");
         in.setSingleLine(true);
-        new AlertDialog.Builder(this)
-                .setTitle("วางลิงก์เข้าสู่ระบบจากอีเมล")
+        in.setText(url());
+        AlertDialog.Builder b = new AlertDialog.Builder(this)
+                .setTitle("ที่อยู่ระบบลงเวลา")
+                .setMessage("ใส่ที่อยู่เว็บระบบลงเวลาบน Cloudflare")
                 .setView(in)
-                .setPositiveButton("เปิด", (d, w) -> {
+                .setCancelable(!first)
+                .setPositiveButton("บันทึก", (d, w) -> {
                     String u = in.getText().toString().trim();
+                    if (!u.isEmpty() && !u.contains("://")) u = "https://" + u;
                     Uri p = Uri.parse(u);
-                    if ("https".equals(p.getScheme()) && p.getHost() != null
-                            && (p.getHost().equals("claude.ai") || p.getHost().endsWith(".claude.ai"))) {
+                    if ("https".equals(p.getScheme()) && p.getHost() != null && !p.getHost().isEmpty()) {
+                        prefs.edit().putString("url", u).apply();
                         web.loadUrl(u);
                     } else {
-                        Toast.makeText(this, "ใช้ได้เฉพาะลิงก์ของ claude.ai", Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, "ที่อยู่ต้องขึ้นต้นด้วย https://", Toast.LENGTH_LONG).show();
+                        if (first || url().isEmpty()) askServer(true);
                     }
-                })
-                .setNegativeButton("ยกเลิก", null)
-                .show();
+                });
+        if (!first) b.setNegativeButton("ยกเลิก", null);
+        b.show();
     }
 
     // ---------- สแกน QR ----------
