@@ -20,26 +20,18 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Build
-        run: gradle :app:assembleRelease :clock:assembleRelease --no-daemon --stacktrace
-      - run: |
-          cp app/build/outputs/apk/release/app-release.apk ed-pos-app.apk
-          cp clock/build/outputs/apk/release/clock-release.apk clock-in.apk
+        run: gradle :app:assembleRelease --no-daemon --stacktrace
+      - run: cp app/build/outputs/apk/release/app-release.apk ed-pos-app.apk
       - uses: actions/upload-artifact@v4
         with:
           name: ed-pos-app
-          path: |
-            ed-pos-app.apk
-            clock-in.apk
+          path: ed-pos-app.apk
       # ตอนเปิด PR แค่ลองสร้างแอปดูว่าผ่าน ยังไม่ออกรุ่นใหม่
       - uses: softprops/action-gh-release@v2
         if: github.event_name != 'pull_request'
         with:
           tag_name: v1.${{ github.run_number }}
           name: MAMA POS 1.${{ github.run_number }}
-          body: |
-            ดาวน์โหลด ed-pos-app.apk แล้วติดตั้งบนแท็บเล็ต (ติดตั้งทับรุ่นเก่าได้เลย)
-            แอปลงเวลาเข้างาน (สแกนบัตร QR): clock-in.apk
-          files: |
-            ed-pos-app.apk
-            clock-in.apk
+          body: ดาวน์โหลด ed-pos-app.apk แล้วติดตั้งบนแท็บเล็ต (ติดตั้งทับรุ่นเก่าได้เลย)
+          files: ed-pos-app.apk
           make_latest: true
