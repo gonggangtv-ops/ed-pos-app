@@ -22,12 +22,7 @@
 ต้องใช้ ED POS ตั้งแต่ ed-pos28 (มี `app-bridge.js`) เพื่อให้เสียงอ่านและปุ่มส่งออกเมนูทำงานในแอป
 
 ## แอปลงเวลาเข้างาน (สแกนบัตร QR)
-แอปแยกอีกตัว (`clock-in.apk`) สำหรับแท็บเล็ตที่ตั้งไว้ให้พนักงานลงเวลา
-เปิดระบบลงเวลาบน Cloudflare แบบเต็มจอ จอไม่ดับ และสแกนบัตร QR จากกล้องสดได้ทันที
-ตัวระบบ หน้าหลังบ้าน และการส่งรูปเข้า LINE อยู่ใน `clock-cloud/` ดูขั้นตอนตั้งค่าที่ [clock-cloud/README.md](clock-cloud/README.md)
-
-เมนูมุมซ้ายบน (แตะ 5 ครั้ง): โหลดหน้าใหม่ · เปลี่ยนที่อยู่ระบบลงเวลา
-โค้ดแอปอยู่ที่ `clock/` (ใช้ไลบรารี zxing-android-embedded สแกน QR)
+ย้ายไปอยู่ที่ repo แยก [gonggangtv-ops/clock-in](https://github.com/gonggangtv-ops/clock-in) แล้ว
 
 ## สำหรับนักพัฒนา
 - โค้ด: `app/src/main/java/com/edpos/app/MainActivity.java` (WebView + TextToSpeech + บันทึกไฟล์) และ `app/src/main/assets/app.html` (หน้าตั้งค่า/ออฟไลน์)
